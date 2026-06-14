@@ -1,0 +1,8 @@
+package com.nihkilpaay.razorpay.common.enums;
+
+public enum RefundStatus {
+    PENDING,
+    PROCESSING,
+    PROCESSED,
+    FAILED
+}
