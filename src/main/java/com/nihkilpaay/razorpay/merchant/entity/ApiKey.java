@@ -18,6 +18,7 @@ public class ApiKey {
     @GeneratedValue(strategy= GenerationType.UUID)
     private UUID id;
     @ManyToOne(fetch = FetchType.LAZY)
+
     private Merchant merchant;
     @Column(nullable = false,length = 200,unique = true)
     private String KeyId;
@@ -26,7 +27,8 @@ public class ApiKey {
     @Column(length = 100)
     private Environment environment;
     @Column(nullable = false)
-    private boolean enabled;
+    @Builder.Default
+    private boolean enabled=true;
 
     private java.time.LocalDateTime lastUsedAt;
     private java.time.LocalDateTime rotatedAt;
