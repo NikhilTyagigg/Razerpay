@@ -13,4 +13,8 @@ import java.util.UUID;
 public interface ApiKeyService {
     ApiKeyCreateResponse create(UUID merchantId,CreateApiKeyRequest request);
     List<ApiKeyResponse> listBYMerchant(UUID merchantId);
+
+    void revoke(UUID merchantId, UUID keyId);
+
+    @Nullable ApiKeyCreateResponse rotate(UUID merchantId, UUID keyId);
 }

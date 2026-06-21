@@ -1,10 +1,12 @@
 package com.nihkilpaay.razorpay.payment.entity;
 
+import com.nihkilpaay.razorpay.common.entity.BaseEntity;
 import com.nihkilpaay.razorpay.common.entity.Money;
 import com.nihkilpaay.razorpay.common.enums.PaymentMethod;
 import com.nihkilpaay.razorpay.common.enums.PaymentStatus;
 import com.nihkilpaay.razorpay.common.enums.RefundStatus;
 import jakarta.persistence.*;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -13,8 +15,16 @@ import java.util.Map;
 import java.util.UUID;
 
 @Entity
-@Table(name = "payment")
-public class Payment {
+@Table(name = "payment",indexes = {
+        @Index(name = "idx_payment_merchant_id",columnList = "merchant_id"),
+        @Index(name = "idx_payment_order_id",columnList = "order_id")
+})
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class Payment extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy= GenerationType.UUID)

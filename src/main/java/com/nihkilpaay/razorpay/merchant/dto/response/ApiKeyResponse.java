@@ -2,12 +2,17 @@ package com.nihkilpaay.razorpay.merchant.dto.response;
 
 import com.nihkilpaay.razorpay.common.enums.Environment;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 public record ApiKeyResponse(
         UUID id,
         String keyId,
-        Environment environment
+        Environment environment,
+        boolean enabled,
+        LocalDateTime lastUsedAt,
+        LocalDateTime createdAt
 
 ) {
 }

@@ -2,6 +2,7 @@ package com.nihkilpaay.razorpay.merchant.controller;
 
 import com.nihkilpaay.razorpay.merchant.dto.request.CreateApiKeyRequest;
 import com.nihkilpaay.razorpay.merchant.dto.response.ApiKeyCreateResponse;
+import com.nihkilpaay.razorpay.merchant.dto.response.ApiKeyResponse;
 import com.nihkilpaay.razorpay.merchant.services.ApiKeyService;
 import jakarta.validation.Valid;
 import lombok.Getter;
@@ -26,8 +27,20 @@ private final ApiKeyService apiKeyService;
     return ResponseEntity.status(HttpStatus.CREATED).body(apiKeyService.create(merchantId,request));
 }
 @GetMapping
-    public ResponseEntity<List<ApiKeyCreateResponse>>getAll(@PathVariable UUID merchantId)
+    public ResponseEntity<List<ApiKeyResponse>>listByMerchant(@PathVariable UUID merchantId)
 {
-    return ResponseEntity.ok(apiKeyService.getAll(merchantId));
+    return ResponseEntity.ok(apiKeyService.listBYMerchant(merchantId));
+}
+@DeleteMapping("/keyId")
+    public ResponseEntity<Void> revoke(@PathVariable UUID merchantId,@RequestBody UUID keyId)
+{
+    apiKeyService.revoke(merchantId,keyId);
+    return ResponseEntity.noContent().build();
+}
+@PostMapping("/{keyId}/rotate")
+    public ResponseEntity<ApiKeyCreateResponse> rotateKey(@PathVariable UUID merchantId,@PathVariable UUID keyId)
+{
+    System.out.println("vvv");
+    return ResponseEntity.ok(apiKeyService.rotate(merchantId,keyId));
 }
 }

@@ -1,5 +1,6 @@
 package com.nihkilpaay.razorpay.operations.entity;
 
+import com.nihkilpaay.razorpay.common.entity.BaseEntity;
 import jakarta.persistence.*;
 
 @Entity

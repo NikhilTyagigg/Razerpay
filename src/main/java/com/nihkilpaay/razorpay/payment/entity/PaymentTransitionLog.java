@@ -1,16 +1,28 @@
 package com.nihkilpaay.razorpay.payment.entity;
 
+import com.nihkilpaay.razorpay.common.entity.BaseEntity;
 import com.nihkilpaay.razorpay.common.enums.PaymentActor;
 import com.nihkilpaay.razorpay.common.enums.PaymentEvent;
 import com.nihkilpaay.razorpay.common.enums.PaymentStatus;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-@Table(name = "payment_transition_log")
-public class PaymentTransitionLog {
+@Table(name = "payment_transition_log",indexes = {
+        @Index(name = "idx_payment_transition_log_payment_id",columnList = "payment_id"),
+        @Index(name = "idx_payment_transition_log_from_status",columnList = "from_status"),
+        @Index(name = "idx_payment_transition_log_to_status",columnList = "to_status"),
+        @Index(name = "idx_payment_transition_log_event",columnList = "event")
+})
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class PaymentTransitionLog extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;

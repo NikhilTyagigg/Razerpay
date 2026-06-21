@@ -1,19 +1,24 @@
 package com.nihkilpaay.razorpay.common.entity;
 
 import jakarta.persistence.Embeddable;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
 @Embeddable
+@Getter
+@Setter
+@AllArgsConstructor
+@EqualsAndHashCode
 public class Money {
     private String currency;
     private int amountUnits;
-    private Money(String currency, int amountUnits) {
-        this.currency = currency;
-        this.amountUnits = amountUnits;
-    }
 
     public Money() {
 
     }
+
 
     public static Money of(String currency, int amountUnits) {
         return new Money(currency, amountUnits);

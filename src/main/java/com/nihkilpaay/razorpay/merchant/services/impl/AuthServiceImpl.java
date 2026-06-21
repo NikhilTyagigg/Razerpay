@@ -7,14 +7,15 @@ import com.nihkilpaay.razorpay.merchant.dto.request.MerchantSignupRequest;
 import com.nihkilpaay.razorpay.merchant.dto.response.MerchantResponse;
 import com.nihkilpaay.razorpay.merchant.entity.AppUser;
 import com.nihkilpaay.razorpay.merchant.entity.Merchant;
+import com.nihkilpaay.razorpay.merchant.mapper.MerchantMapper;
 import com.nihkilpaay.razorpay.merchant.repository.AppUserRepository;
 import com.nihkilpaay.razorpay.merchant.repository.MerchantRepository;
 import com.nihkilpaay.razorpay.merchant.services.AuthService;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -22,6 +23,7 @@ import org.springframework.stereotype.Service;
 public class AuthServiceImpl implements AuthService {
     private final AppUserRepository appUserRepository;
     private final MerchantRepository merchantRepository;
+    private final MerchantMapper merchantMapper;
 
     @Override
     @Transactional
@@ -31,13 +33,8 @@ public class AuthServiceImpl implements AuthService {
             throw new DuplicateResourceException("DUPLICATE_MERCHANT",
                     "Merchant with Email already exists: "+request.email());
         }
-        Merchant merchant = Merchant.builder().
-         businessName(request.businessName())
-                .businessType(request.businessType())
-                .name(request.name())
-                .email(request.email())
-                .status(MerchantStatus.PENDING_KYC)
-                .build();
+        Merchant merchant=merchantMapper.toEntityFromSignUpRequest(request);
+        merchant.setStatus(MerchantStatus.PENDING_KYC);
         merchant=merchantRepository.save(merchant);
         AppUser appUser=AppUser.builder()
                 .email(request.email())
@@ -47,11 +44,6 @@ public class AuthServiceImpl implements AuthService {
                 .build();
         appUserRepository.save(appUser);
 
-        return new MerchantResponse(merchant.getId(),
-                merchant.getName(),
-                merchant.getEmail(),
-                merchant.getBusinessName(),
-                merchant.getBusinessType(),
-                merchant.getStatus());
+        return merchantMapper.toResponse(merchant);
     }
 }
